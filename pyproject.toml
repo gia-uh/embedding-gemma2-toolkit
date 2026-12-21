@@ -1,0 +1,105 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "embedding-gemma2-toolkit"
+version = "0.1.0"
+description = "Local-first embedding toolkit for EmbeddingGemma 2 on ONNX Runtime CPU: one engine, four quantized variants, multimodal embeddings, task prefixes, CLI and REST."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Yudivián Almeida Cruz", email = "yudivian@gmail.com" },
+    { name = "Syalia S.R.L." },
+]
+keywords = [
+    "embeddings",
+    "embeddinggemma",
+    "multimodal",
+    "onnx",
+    "onnxruntime",
+    "cpu",
+    "local-first",
+    "retrieval",
+    "rag",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "huggingface_hub>=0.23",
+    "numpy>=1.26",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+onnx = [
+    "onnxruntime>=1.18",
+    "tokenizers>=0.19",
+    "Pillow>=10.0",
+]
+media = [
+    "soundfile>=0.12",
+    "av>=11.0",
+]
+server = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+]
+tracing = [
+    "opentelemetry-api>=1.25",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "httpx>=0.27",
+    "openai>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/gia-uh/embedding-gemma2-toolkit"
+Repository = "https://github.com/gia-uh/embedding-gemma2-toolkit"
+Issues = "https://github.com/gia-uh/embedding-gemma2-toolkit/issues"
+Changelog = "https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/CHANGELOG.md"
+
+[project.scripts]
+etk = "embedding_toolkit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/embedding_toolkit"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/embedding_toolkit",
+    "/docs",
+    "/bench",
+    "/tests",
+    "/.github",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/THIRD_PARTY_NOTICES.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: tests that load a real ONNX model (slow; opt-in with `-m integration`)",
+    "fuzz: deterministic malformed-input corpus for the REST boundary",
+]
+addopts = "-m 'not integration'"

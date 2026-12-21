@@ -1,0 +1,14 @@
+{"id": "text_search_query", "modality": "text", "text": "Which planet is known as the Red Planet?", "task": "search", "role": "query"}
+{"id": "text_search_doc", "modality": "text", "text": "Mars is often called the Red Planet because of its reddish appearance.", "title": "Mars", "task": "search", "role": "document"}
+{"id": "text_universal_a", "modality": "text", "text": "Charged particles from the Sun excite gases in the upper atmosphere."}
+{"id": "text_universal_b", "modality": "text", "text": "The northern lights are caused by solar particles hitting the atmosphere."}
+{"id": "text_similarity_a", "modality": "text", "text": "My order has not arrived yet.", "task": "similarity"}
+{"id": "text_similarity_b", "modality": "text", "text": "I still have not received my purchase.", "task": "similarity"}
+{"id": "text_clustering_a", "modality": "text", "text": "Invoice charged twice on my credit card.", "task": "clustering"}
+{"id": "text_clustering_b", "modality": "text", "text": "My package was delivered to the wrong address.", "task": "clustering"}
+{"id": "code_query", "modality": "text", "text": "where is the access token validated", "task": "code", "role": "query"}
+{"id": "code_doc", "modality": "text", "text": "def verify_token(token):\n    return jwt.decode(token, SECRET)", "title": "auth.py", "task": "code", "role": "document"}
+{"id": "image_probe", "modality": "image", "image": "assets/probe.png"}
+{"id": "audio_probe", "modality": "audio", "audio": "assets/probe.wav"}
+{"id": "video_probe", "modality": "video", "video": "assets/probe.mp4"}
+{"id": "mixed_post", "modality": "mixed", "text": "My two cats while I am away <|image|>", "image": "assets/probe.png"}

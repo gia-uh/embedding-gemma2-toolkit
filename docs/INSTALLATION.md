@@ -1,0 +1,54 @@
+# Installation
+
+## Requirements
+
+- Python ≥ 3.12
+- CPU with ONNX Runtime 1.18+ (no GPU stack required)
+- The ONNX model variant you want to use, stored in the toolkit cache
+
+## Extras
+
+| Extra | Packages | Purpose |
+|---|---|---|
+| base | `huggingface_hub`, `numpy`, `PyYAML` | catalog, cache, manifests, filters |
+| `[onnx]` | `onnxruntime`, `tokenizers`, `Pillow` | inference, tokenizer, image preprocessing |
+| `[media]` | `soundfile`, `av` | decoding audio/video files or bytes |
+| `[server]` | `fastapi`, `uvicorn[standard]`, `python-multipart` | REST server |
+| `[tracing]` | `opentelemetry-api` | optional OTel spans |
+
+```bash
+pip install -e ".[onnx]"
+pip install -e ".[onnx,media]"
+pip install -e ".[onnx,server]"
+```
+
+No PyTorch and no Transformers are needed: the adapter implements tokenizer
+loading (`tokenizers`) and the preprocessing contract (aspect-preserving image
+resize, patchification with 2D position ids, video frame sampling, Gemma 4
+log-mel audio features, SSCP token arithmetic and placeholder expansion) in
+NumPy/Pillow.
+
+## Cache and configuration
+
+There are **no environment variables**. The default home is
+`~/.local/share/embedding-toolkit/`; override with `home=` or `etk --home`:
+
+```text
+~/.local/share/embedding-toolkit/
+  config.json                          # cache_dir, current, current_variant, device, threads
+  models/
+    embeddinggemma-2@q8/
+      model.json                       # identifier, variant, repo, revision, role -> file map, SHA256
+      onnx/model_quantized.onnx (+ .onnx_data)
+      onnx/vision_encoder_quantized.onnx (+ .onnx_data)
+      onnx/audio_encoder_quantized.onnx (+ .onnx_data)
+      tokenizer.json  tokenizer_config.json  config.json
+      processor_config.json  preprocessor_config.json  config_sentence_transformers.json
+    embeddinggemma-2@q4-a8/
+    embeddinggemma-2@q4/
+    embeddinggemma-2@fp32/
+```
+
+The HuggingFace global cache (`~/.cache/huggingface`) is not used by this
+toolkit. Downloads happen into a temporary sibling directory and are renamed
+atomically after SHA256 verification; a failed download leaves no cache entry.
