@@ -46,6 +46,7 @@ from .schema import (
     normalize_request,
     validate_dimensions,
 )
+from .threads import AUTO_THREADS, resolve_threads
 
 logger = logging.getLogger(__name__)
 
@@ -81,7 +82,7 @@ class EmbeddingModel:
         variant: str | None = None,
         files: Mapping[str, str] | None = None,
         home: str | Path | None = None,
-        threads: int = 4,
+        threads: int | str = AUTO_THREADS,
         strict: bool = False,
         dimensions: int | None = None,
     ) -> None:
@@ -95,7 +96,7 @@ class EmbeddingModel:
         self._adapter: Adapter | None = None
         self._adapter_name: str | None = adapter if isinstance(adapter, str) else None
         self._adapter_options = dict(adapter_options or {})
-        self._threads = max(1, int(threads))
+        self._threads = resolve_threads(threads)
         self._strict = bool(strict)
         self._dimensions = (
             validate_dimensions(dimensions) if dimensions is not None else None

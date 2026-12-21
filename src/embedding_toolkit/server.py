@@ -59,6 +59,7 @@ from .prefixes import normalize_task
 from .registry import ModelRegistry
 from .results import encode_vector
 from .schema import ALLOWED_DIMENSIONS, validate_dimensions
+from .threads import AUTO_THREADS
 from .tracing import configure_tracing, tracing_span
 
 try:
@@ -534,7 +535,7 @@ def create_app(
     model_id: str | None = None,
     variant: str | None = None,
     home: str | None = None,
-    threads: int = 4,
+    threads: int | str = AUTO_THREADS,
     max_loaded: int = 2,
     api_key: str | None = None,
     cors_origins: Sequence[str] = (),

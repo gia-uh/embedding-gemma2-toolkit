@@ -16,6 +16,8 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+from .threads import AUTO_THREADS, parse_threads
+
 #: Default toolkit home (no environment variables).
 DEFAULT_HOME = Path.home() / ".local/share/embedding-toolkit"
 
@@ -31,7 +33,7 @@ class Config:
     current: str | None = None
     current_variant: str | None = None
     device: str = "cpu"
-    threads: int = 4
+    threads: int | str = AUTO_THREADS
 
 
 def load_config(home: str | Path | None = None) -> Config:
@@ -50,13 +52,16 @@ def load_config(home: str | Path | None = None) -> Config:
     cache_dir = Path(data.get("cache_dir") or (home_path / "models")).expanduser()
     if not cache_dir.is_absolute():
         cache_dir = (home_path / cache_dir).resolve()
+    raw_threads = data.get("threads", AUTO_THREADS)
     return Config(
         home=home_path,
         cache_dir=cache_dir,
         current=data.get("current"),
         current_variant=data.get("current_variant"),
         device=str(data.get("device", "cpu")),
-        threads=int(data.get("threads", 4) or 4),
+        threads=parse_threads(
+            AUTO_THREADS if raw_threads is None or raw_threads == "" else raw_threads
+        ),
     )
 
 
@@ -67,7 +72,7 @@ def save_config(config: Config) -> None:
         "cache_dir": str(config.cache_dir),
         "current": config.current,
         "device": config.device,
-        "threads": int(config.threads),
+        "threads": parse_threads(config.threads),
     }
     if config.current_variant is not None:
         payload["current_variant"] = config.current_variant

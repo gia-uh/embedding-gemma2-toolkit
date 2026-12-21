@@ -28,6 +28,9 @@ def test_cli_models_config_doctor_version(tmp_path: Path, capsys) -> None:
     ]
     assert payload["cached"] == []
 
+    code, out, _ = _run(["--home", home, "config", "list", "--json"], capsys)
+    assert code == 0 and json.loads(out)["threads"] == "auto"
+
     code, out, _ = _run(["models", "variants", "embeddinggemma-2", "--json"], capsys)
     assert code == 0
     variants = json.loads(out)["variants"]
@@ -78,6 +81,16 @@ def test_cli_models_config_doctor_version(tmp_path: Path, capsys) -> None:
     assert code == 0 and json.loads(out)["value"] == 8
     code, out, _ = _run(["--home", home, "config", "list", "--json"], capsys)
     assert json.loads(out)["threads"] == 8
+    code, out, _ = _run(
+        ["--home", home, "config", "set", "threads", "auto", "--json"], capsys
+    )
+    assert code == 0 and json.loads(out)["value"] == "auto"
+    code, out, _ = _run(["--home", home, "config", "list", "--json"], capsys)
+    assert json.loads(out)["threads"] == "auto"
+    code, _, err = _run(
+        ["--home", home, "config", "set", "threads", "0", "--json"], capsys
+    )
+    assert code == 2 and "threads must be >= 1" in err
     code, _, err = _run(
         ["--home", home, "config", "set", "nope", "1", "--json"], capsys
     )

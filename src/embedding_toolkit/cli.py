@@ -31,6 +31,7 @@ from .formats import load_export
 from .models import ModelEntry, ModelStore
 from .observability import configure_logging
 from .retrieval import EmbeddingIndex
+from .threads import AUTO_THREADS, parse_threads
 from .views import ViewStore
 
 PROG = "etk"
@@ -59,6 +60,13 @@ def _with_examples(
     return parser
 
 
+def _threads_arg(value: str) -> int | str:
+    try:
+        return parse_threads(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(str(error)) from error
+
+
 def _add_model_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--model",
@@ -68,7 +76,11 @@ def _add_model_args(parser: argparse.ArgumentParser) -> None:
         "--variant", metavar="NAME", help="q8 (default), q4-a8, q4 or fp32."
     )
     parser.add_argument(
-        "--threads", type=int, default=4, help="ONNX Runtime threads (default 4)."
+        "--threads",
+        type=_threads_arg,
+        default=AUTO_THREADS,
+        metavar="N|auto",
+        help="ONNX Runtime threads: auto (default) or a positive integer.",
     )
 
 
@@ -514,7 +526,7 @@ def _build_model(args: argparse.Namespace) -> EmbeddingModel:
         getattr(args, "model", None),
         variant=getattr(args, "variant", None),
         home=args.home,
-        threads=getattr(args, "threads", 4),
+        threads=getattr(args, "threads", AUTO_THREADS),
         strict=bool(getattr(args, "strict", False)),
     )
 
@@ -1121,7 +1133,7 @@ def _cmd_search(args: argparse.Namespace) -> int:
         args.model or space.model,
         variant=args.variant or space.variant,
         home=args.home,
-        threads=getattr(args, "threads", 4),
+        threads=getattr(args, "threads", AUTO_THREADS),
     )
     # Query with the same recipe the index manifest declares.
     if space.task == "universal":
@@ -1325,11 +1337,9 @@ def _cmd_config(args: argparse.Namespace) -> int:
                 value = (config.home / value).resolve()
         elif args.key == "threads":
             try:
-                value = int(args.value)
+                value = parse_threads(args.value)
             except ValueError as error:
-                raise InvalidRequestError("threads must be an integer") from error
-            if value < 1:
-                raise InvalidRequestError("threads must be >= 1")
+                raise InvalidRequestError(str(error)) from error
         elif args.key in ("current", "current_variant"):
             value = None if args.value.lower() in ("none", "null", "") else args.value
         setattr(config, args.key, value)

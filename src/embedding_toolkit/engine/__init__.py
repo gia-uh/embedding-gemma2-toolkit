@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from ..errors import AdapterError, AdapterNotAvailableError
+from ..threads import AUTO_THREADS, resolve_threads
 
 
 class OnnxEngine:
@@ -24,12 +25,12 @@ class OnnxEngine:
         model_dir: str | Path,
         files: Mapping[str, str],
         *,
-        threads: int = 4,
+        threads: int | str = AUTO_THREADS,
         providers: tuple[str, ...] = ("CPUExecutionProvider",),
     ) -> None:
         self.model_dir = Path(model_dir)
         self.files = dict(files)
-        self.threads = max(1, int(threads))
+        self.threads = resolve_threads(threads)
         self.providers = tuple(providers)
         self._sessions: dict[str, Any] = {}
 
@@ -84,7 +85,7 @@ class OnnxEngine:
 
 def open_session(
     path: str | Path,
-    threads: int = 4,
+    threads: int | str = AUTO_THREADS,
     *,
     providers: tuple[str, ...] = ("CPUExecutionProvider",),
 ) -> Any:
@@ -98,7 +99,7 @@ def open_session(
 
     options = ort.SessionOptions()
     options.log_severity_level = 3
-    options.intra_op_num_threads = max(1, int(threads))
+    options.intra_op_num_threads = resolve_threads(threads)
     options.inter_op_num_threads = 1
     options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
     try:

@@ -16,7 +16,9 @@ Library ────┘        │                     │                      
 
 `OnnxEngine` owns files by role and opens `onnxruntime.InferenceSession`
 lazily with `CPUExecutionProvider`, `intra_op_num_threads=threads` and
-`inter_op_num_threads=1`. A text-only request opens only the `text` session;
+`inter_op_num_threads=1`. `threads` defaults to `auto` (physical cores
+available to the process, capped at 8); pass a positive integer to override it.
+A text-only request opens only the `text` session;
 images/video frames open `vision`; audio opens `audio`. `close()` drops all
 sessions.
 

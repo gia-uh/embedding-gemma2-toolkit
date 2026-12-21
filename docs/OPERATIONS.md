@@ -6,7 +6,7 @@
 
 | Flag | Default | Effect |
 |---|---|---|
-| `--model`, `--variant`, `--threads` | persisted/default catalog, `q8`, 4 | Bound/default model and ONNX threads |
+| `--model`, `--variant`, `--threads` | persisted/default catalog, `q8`, `auto` | Bound/default model and ONNX threads |
 | `--max-models` | 2 | Loaded model LRU size (variants coexist) |
 | `--max-concurrent` | 4 | Bounded inference gate; extra requests get `503 server_busy` |
 | `--timeout` | 120 s | Per-request inference timeout |

@@ -20,6 +20,7 @@ from .embedding_model import EmbeddingModel
 from .errors import ModelNotFoundError
 from .models import ModelStore
 from .observability import log_event
+from .threads import AUTO_THREADS, resolve_threads
 
 logger = logging.getLogger(__name__)
 
@@ -40,14 +41,14 @@ class ModelRegistry:
         model_id: str | None = None,
         variant: str | None = None,
         home: str | Path | None = None,
-        threads: int = 4,
+        threads: int | str = AUTO_THREADS,
         max_loaded: int = 2,
     ) -> None:
         self._fixed = model
         self._model_id = model_id
         self._variant = variant
         self._home = home
-        self._threads = int(threads)
+        self._threads = resolve_threads(threads)
         self._max_loaded = max(1, int(max_loaded))
         self._store = ModelStore(home=home)
         self._slots: OrderedDict[str, _Slot] = OrderedDict()

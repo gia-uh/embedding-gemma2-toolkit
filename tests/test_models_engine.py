@@ -193,3 +193,26 @@ def test_engine_paths_read_json_and_session_cache(monkeypatch, tmp_path: Path) -
     assert engine.loaded_roles == ("text",)
     engine.close()
     assert engine.loaded_roles == ()
+
+
+def test_threads_auto_and_explicit(monkeypatch) -> None:
+    from embedding_toolkit.threads import auto_threads, parse_threads, resolve_threads
+
+    assert parse_threads("auto") == "auto"
+    assert parse_threads(" 8 ") == 8
+    for bad in (0, -1, "0", "abc", "", True):
+        with pytest.raises(ValueError):
+            parse_threads(bad)
+    monkeypatch.setattr(
+        "embedding_toolkit.threads._available_cpus", lambda: list(range(16))
+    )
+    monkeypatch.setattr(
+        "embedding_toolkit.threads._physical_cores", lambda cpus: 12
+    )
+    assert auto_threads() == 8
+    assert resolve_threads("auto") == 8
+    assert resolve_threads(3) == 3
+    engine = OnnxEngine(
+        Path("."), {"config": "config.json", "text": "model.onnx"}, threads="auto"
+    )
+    assert engine.threads == 8

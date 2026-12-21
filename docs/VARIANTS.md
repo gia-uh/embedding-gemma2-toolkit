@@ -38,4 +38,5 @@ cosine 0.9871 / 0.9869 (min 0.9760 / 0.9741) over 14 probes, with text p50
 parity vs `fp32` remain pending (download stalled and was cancelled).
 
 `etk config set device cpu` is the only supported device. `threads` sets ONNX
-Runtime intra-op threads.
+Runtime intra-op threads: `auto` (default; physical cores available, capped at
+8) or a positive integer.

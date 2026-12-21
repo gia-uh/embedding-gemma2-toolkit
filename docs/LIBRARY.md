@@ -5,14 +5,15 @@
 ```python
 from embedding_toolkit import EmbeddingModel
 
-model = EmbeddingModel("embeddinggemma-2", variant="q8", dimensions=768, threads=4)
+model = EmbeddingModel("embeddinggemma-2", variant="q8", dimensions=768, threads="auto")
 # Nothing is loaded until the first embed/warmup/count_tokens call.
 model.warmup()           # loads adapter/processor and opens all three sessions
 model.close()            # idempotent; releases sessions
 ```
 
 Constructor options: `adapter=` (name or ready-made adapter), `adapter_options=`,
-`variant=`, `files=` (custom local role map), `home=`, `threads=`, `strict=`,
+`variant=`, `files=` (custom local role map), `home=`, `threads=` (`"auto"` by
+default, or a positive integer), `strict=`,
 `dimensions=`. `EmbeddingModel.from_onnx(path, adapter="embeddinggemma2",
 files={...})` opens a custom local variant.
 

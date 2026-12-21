@@ -25,6 +25,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from embedding_toolkit import EmbeddingModel, __version__  # noqa: E402
+from embedding_toolkit.threads import parse_threads, resolve_threads  # noqa: E402
 
 
 def _embed_probe(
@@ -116,7 +117,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Variant used as fp32 reference for parity; empty to skip.",
     )
     parser.add_argument("--home", default=None)
-    parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument(
+        "--threads",
+        type=parse_threads,
+        default="auto",
+        help="ONNX Runtime threads: auto (default) or a positive integer.",
+    )
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument("--media-root", default=None)
     parser.add_argument("--out", default=None)
@@ -156,7 +162,7 @@ def main(argv: list[str] | None = None) -> int:
         "python": platform.python_version(),
         "model": args.model,
         "suite": str(suite_path),
-        "threads": args.threads,
+        "threads": resolve_threads(args.threads),
         "repeat": args.repeat,
         "variants": {},
         "baseline": baseline,
