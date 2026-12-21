@@ -322,8 +322,14 @@ model-admission rules, and [SECURITY.md](SECURITY.md) for the security model.
 Runnable examples live in the `examples/` directory and are documented in
 [docs/EXAMPLES.md](docs/EXAMPLES.md).
 
-## Licenses
+## License
 
-Toolkit code is MIT (see `LICENSE`). EmbeddingGemma 2 and its ONNX conversion
-are Apache-2.0; preprocessing math follows HuggingFace Transformers
-(Apache-2.0). See `THIRD_PARTY_NOTICES.md`.
+The toolkit code is licensed under the **MIT License** (see [`LICENSE`](LICENSE)).
+EmbeddingGemma 2 and its ONNX conversion are Apache-2.0; preprocessing math
+follows HuggingFace Transformers (Apache-2.0). See
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+---
+
+Co-developed by [GIA-UH](https://github.com/gia-uh) and
+[Syalia S.R.L.](https://github.com/syalia-srl).
