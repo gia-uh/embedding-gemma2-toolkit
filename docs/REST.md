@@ -54,7 +54,7 @@ Response contains `data[0].embedding`, `data[0].modality`, `data[0].dimensions`,
 
 | Route | Response |
 |---|---|
-| `GET /health`, `/v1/health` | `{"status":"ok","toolkit":"embedding-toolkit","version":"0.1.0"}` |
+| `GET /health`, `/v1/health` | `{"status":"ok","toolkit":"embedding-toolkit","version":"0.1.1"}` |
 | `GET /ready`, `/v1/ready` | 200 when ready, 503 otherwise; model/variant detail |
 | `GET /v1/info` | Toolkit/version, defaults, dimensions, tasks, registry state |
 | `GET /v1/embedding-models` | Rich catalog with variants, cached flags, capabilities |

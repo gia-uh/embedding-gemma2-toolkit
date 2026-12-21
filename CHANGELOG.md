@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 — 2026-12-21
+
+- Metadata and documentation refresh after the first release: recorded the
+  published **0.1.0** on PyPI/TestPyPI, the GitHub environments `testpypi` and
+  `pypi` (manual reviewer for `pypi`), and the Trusted Publishing setup.
+- Validates the OIDC release workflow end to end (build once → TestPyPI →
+  verify → PyPI approval → verify → GitHub Release) without stored API tokens.
+
 ## 0.1.0 — 2026-12-21
 
 ### First implementation

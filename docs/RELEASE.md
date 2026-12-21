@@ -1,10 +1,11 @@
 # Release
 
-The package name is `embedding-gemma2-toolkit`. PyPI and TestPyPI returned 404
-when checked on 2026-12-21, so the name is available; the prepared first
-release is **0.1.0**. It has been built and checked locally but is **not
-published yet**: configure the trusted publishers below and push the `v0.1.0`
-tag when ready.
+The package name is `embedding-gemma2-toolkit`. The first release, **0.1.0**,
+was published to TestPyPI and PyPI on 2026-12-21 and verified by clean installs.
+The current release, **0.1.1** (metadata/documentation refresh), validates the
+OIDC Trusted Publishing pipeline end to end. The GitHub environments `testpypi`
+and `pypi` (required reviewer `yudivian`) are already configured; configure the
+PyPI/TestPyPI trusted publishers below before pushing a release tag.
 
 The repository uses a `.venv/` and `pip` convention (no `uv.lock`). The build
 backend is Hatchling. `twine>=7.0` is required for local checks because
@@ -15,7 +16,7 @@ Twine releases reject that metadata version.
 
 1. `pyproject.toml` `version`, `embedding_toolkit.__version__`,
    `CHANGELOG.md`, `docs/models/embeddinggemma-2.md` and the release tag must
-   agree (`0.1.0` for the first release).
+   agree (current version `0.1.1`).
 2. Fast suite and docs tests pass:
 
    ```bash
@@ -39,8 +40,8 @@ rm -rf dist build
 .venv/bin/python -m twine check --strict dist/*
 ```
 
-This builds `embedding_gemma2_toolkit-0.1.0.tar.gz` and
-`embedding_gemma2_toolkit-0.1.0-py3-none-any.whl` into `dist/` (ignored by
+This builds `embedding_gemma2_toolkit-0.1.1.tar.gz` and
+`embedding_gemma2_toolkit-0.1.1-py3-none-any.whl` into `dist/` (ignored by
 git; never commit the artifacts).
 
 The wheel must contain:
@@ -61,7 +62,7 @@ from PyPI):
 python3 -m venv /tmp/etk-wheel
 /tmp/etk-wheel/bin/python -m pip install --upgrade pip
 /tmp/etk-wheel/bin/python -m pip install \
-  dist/embedding_gemma2_toolkit-0.1.0-py3-none-any.whl
+  dist/embedding_gemma2_toolkit-0.1.1-py3-none-any.whl
 /tmp/etk-wheel/bin/python -m pip check
 /tmp/etk-wheel/bin/etk --version
 /tmp/etk-wheel/bin/etk models list --json
@@ -72,7 +73,7 @@ With inference, media and server extras:
 
 ```bash
 /tmp/etk-wheel/bin/python -m pip install \
-  "dist/embedding_gemma2_toolkit-0.1.0-py3-none-any.whl[onnx,media,server,tracing]"
+  "dist/embedding_gemma2_toolkit-0.1.1-py3-none-any.whl[onnx,media,server,tracing]"
 /tmp/etk-wheel/bin/etk models list --json
 /tmp/etk-wheel/bin/etk embed --model embeddinggemma-2 --variant q8 --text "hola" --json
 /tmp/etk-wheel/bin/etk serve --model embeddinggemma-2 --variant q8 --warmup --port 8016
@@ -110,8 +111,8 @@ GitHub (Settings → Environments) before pushing the first tag.
 3. Create and push an annotated tag:
 
    ```bash
-   git tag -a v0.1.0 -m "embedding-gemma2-toolkit 0.1.0"
-   git push origin v0.1.0
+   git tag -a v0.1.1 -m "embedding-gemma2-toolkit 0.1.1"
+   git push origin v0.1.1
    ```
 
 4. `.github/workflows/release.yml` builds once, publishes to **TestPyPI**,
@@ -170,6 +171,7 @@ publishing to PyPI or creating a GitHub release.
   configured; the artifacts were built from commit `e5e3cde` and verified by a
   clean install from both indexes.
 - GitHub environments `testpypi` and `pypi` (manual reviewer `yudivian`) are
-  configured. Only the pending trusted publishers on PyPI/TestPyPI remain to be
-  added from the logged-in web UI before the next tag can use `release.yml` via
-  OIDC.
+  configured, and the trusted publishers on PyPI/TestPyPI are configured for
+  this repository and workflow `release.yml`.
+- **0.1.1** (2026-12-21): metadata/documentation refresh that validates the
+  OIDC Trusted Publishing workflow end to end.

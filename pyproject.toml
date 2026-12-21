@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "embedding-gemma2-toolkit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Local-first embedding toolkit for EmbeddingGemma 2 on ONNX Runtime CPU: one engine, four quantized variants, multimodal embeddings, task prefixes, CLI and REST."
 readme = "README.md"
 requires-python = ">=3.12"

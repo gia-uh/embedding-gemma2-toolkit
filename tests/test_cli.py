@@ -105,7 +105,7 @@ def test_cli_models_config_doctor_version(tmp_path: Path, capsys) -> None:
     report = json.loads(out)
     assert report["catalog_models"] == 1 and report["current_variant"] == "q4"
     code, out, _ = _run(["version", "--json"], capsys)
-    assert code == 0 and json.loads(out)["version"] == "0.1.0"
+    assert code == 0 and json.loads(out)["version"] == "0.1.1"
     code, out, _ = _run(["completion", "bash"], capsys)
     assert code == 0 and "complete -W" in out
 
