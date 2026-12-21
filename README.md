@@ -81,7 +81,7 @@ Runtime extras:
 
 | Extra | Packages | Needed for |
 |---|---|---|
-| `[onnx]` | `onnxruntime>=1.32`, `tokenizers`, `Pillow` | Core inference and text/image preprocessing |
+| `[onnx]` | `onnxruntime>=1.32`, `tokenizers>=0.19,<1`, `Pillow` | Core inference and text/image preprocessing |
 | `[media]` | `soundfile`, `av` | Decoding audio/video files or bytes |
 | `[server]` | `fastapi`, `uvicorn`, `python-multipart` | REST server |
 | `[tracing]` | `opentelemetry-api` | Optional spans |

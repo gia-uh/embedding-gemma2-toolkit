@@ -14,7 +14,7 @@
 | Extra | Packages | Purpose |
 |---|---|---|
 | base | `huggingface_hub`, `numpy`, `PyYAML` | catalog, cache, manifests, filters, CLI/config |
-| `[onnx]` | `onnxruntime>=1.32`, `tokenizers`, `Pillow` | inference, tokenizer, image preprocessing |
+| `[onnx]` | `onnxruntime>=1.32`, `tokenizers>=0.19,<1`, `Pillow` | inference, tokenizer, image preprocessing |
 | `[media]` | `soundfile`, `av` | decoding audio/video files or bytes |
 | `[server]` | `fastapi`, `uvicorn[standard]`, `python-multipart` | REST server |
 | `[tracing]` | `opentelemetry-api` | optional OTel spans |
@@ -46,7 +46,8 @@ pip install -e ".[onnx,server]"
 ```
 
 No PyTorch and no Transformers are needed: the adapter implements tokenizer
-loading (`tokenizers`) and the preprocessing contract (aspect-preserving image
+loading (`tokenizers>=0.19,<1`; 1.0.0 is a pre-release API rework that removed
+the legacy `encode`/`token_to_id` methods) and the preprocessing contract (aspect-preserving image
 resize, patchification with 2D position ids, video frame sampling, Gemma 4
 log-mel audio features, SSCP token arithmetic and placeholder expansion) in
 NumPy/Pillow.

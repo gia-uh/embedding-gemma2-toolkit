@@ -60,6 +60,9 @@
 
 - PyPI-ready metadata and description (absolute README links, MIT license,
   `py.typed`, pinned extras, `etk` console entry point).
+- Pinned `tokenizers>=0.19,<1` in the `[onnx]` extra after the pre-release
+  tokenizers 1.0.0 (API rework) broke the legacy `encode`/`token_to_id` path
+  in clean-install CI.
 - Trusted Publishing release workflow (`release.yml`: build, TestPyPI, verify,
   PyPI, verify, GitHub Release) and updated CI (Python 3.12/3.13, lint, build
   and clean wheel install).

@@ -166,6 +166,7 @@ def test_packaging_metadata_and_pypi_safe_readme() -> None:
     assert project["name"] == "embedding-gemma2-toolkit"
     assert project["version"] == __version__ == "0.1.0"
     assert project["license"] == "MIT"
+    assert "tokenizers>=0.19,<1" in project["optional-dependencies"]["onnx"]
     assert project["scripts"]["etk"] == "embedding_toolkit.cli:main"
     assert (ROOT / "src" / "embedding_toolkit" / "py.typed").is_file()
     assert (ROOT / ".github" / "workflows" / "release.yml").is_file()

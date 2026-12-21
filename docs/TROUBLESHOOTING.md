@@ -12,6 +12,13 @@ Install the runtime extra: `pip install -e ".[onnx]"`. Audio/video file
 decoding additionally needs `.[media]` (`soundfile`, `av`); the REST server
 needs `.[server]`.
 
+## `AttributeError: 'tokenizers.Tokenizer' object has no attribute 'token_to_id'` or missing `encode`
+
+`tokenizers` 1.0.0 is a pre-release API rework that removed the legacy
+`encode`/`token_to_id` pipeline; the `[onnx]` extra pins `tokenizers>=0.19,<1`
+for now. Reinstall with `pip install "tokenizers>=0.19,<1"` (or upgrade the
+toolkit package) so the pinned `<1` constraint is applied.
+
 ## `INVALID_GRAPH ... GatherBlockQuantized ... Unrecognized attribute: bits`
 
 The quantized EmbeddingGemma 2 graphs need `onnxruntime>=1.32`. Upgrade the
