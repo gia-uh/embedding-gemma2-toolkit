@@ -26,7 +26,10 @@ decoded arrays (`float32` waveform, PIL frames) directly.
 
 `value contains N <|image|> marker(s) but M image item(s) were provided`:
 for mixed inputs each placeholder in `text` must have exactly one matching
-media item, in order (`<|image|>`, `<|video|>`, `<|audio|>`).
+media item, in order (`<|image|>`, `<|video|>`, `<|audio|>`). Plain text
+passed to `embed_text` or exported from a text file is also validated, so
+literal placeholder tokens in code/markdown require the matching media or must
+be kept out of that input/corpus.
 
 ## `truncated_input` (strict mode)
 
@@ -71,6 +74,13 @@ switching away from it) and re-download; never hand-edit cached weights.
 ## CPU is slow / memory high
 
 `q8` default is the recommended balance; `q4` is smaller but quality-sensitive
-(especially audio). Reduce `--threads` only if sharing a machine; keep video
-clips short (max 32 frames per call, 1 fps default) and audio segments modest.
-Real CPU latency numbers are pending the first `bench/run.py` run with weights.
+(especially audio). `threads="auto"` is the default (physical cores available,
+capped at 8); reduce `--threads` only if sharing a machine, or set e.g.
+`etk config set threads 4`. Keep video clips short (max 32 frames per call,
+1 fps default) and audio segments modest.
+
+Measured on 2026-12-21 (clean runs vary with host load): text ~70 ms,
+audio ~0.3 s, image ~3.5 s. The bottleneck is ONNX Runtime's 8-bit
+`MatMulNBits` kernel; portable ORT options gave no gain and alternative
+engines/requantization were rejected under the current contract. See
+[BENCH.md](BENCH.md#threads-and-cpu-performance-boundary).

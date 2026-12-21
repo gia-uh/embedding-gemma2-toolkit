@@ -25,8 +25,8 @@ The concurrency gate and rate limiter are process-local (single-worker runtime;
 
 `embedding_toolkit.observability` emits JSON structured events through the
 `embedding_toolkit` logger: `model.load`, `model.warmup`, `model.close`,
-`embed.start`, `embed.end`, `embed.error`, `embed.error`, `registry.*` and
-HTTP `http.request`. Events never include text, media bytes or vectors — only
+`embed.start`, `embed.end`, `embed.error`, `registry.*` and HTTP
+`http.request`. Events never include text, media bytes or vectors — only
 model/variant/adapter, modality, token counts, truncated flag, latency, status
 and error codes. `--log-format json` renders each record as one JSON line.
 Request ids are generated per request (or echoed from `x-request-id`) and bound

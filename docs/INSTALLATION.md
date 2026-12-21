@@ -64,3 +64,9 @@ There are **no environment variables**. The default home is
 The HuggingFace global cache (`~/.cache/huggingface`) is not used by this
 toolkit. Downloads happen into a temporary sibling directory and are renamed
 atomically after SHA256 verification; a failed download leaves no cache entry.
+
+`config.json` stores `threads` as `"auto"` by default (physical cores available
+to the process, capped at 8). Change it with `etk config set threads auto|N`,
+override per call with `etk embed --threads N|auto`, or pass `threads=` to
+`EmbeddingModel`. See [BENCH.md](BENCH.md#threads-and-cpu-performance-boundary)
+for the measured CPU performance boundary.

@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased — examples and documentation
+
+- Added runnable examples for multimodal inputs (`examples/multimodal.py`) and
+  zero-shot classification (`examples/classify.py`); removed an unused import
+  from `examples/export_search.py`.
+- Added [docs/EXAMPLES.md](docs/EXAMPLES.md) covering library, recipes, MRL,
+  media, classification, hybrid views, exports/retrieval, variants, threads,
+  CLI and REST; expanded `mkdocs.yml`, docs index and README documentation map.
+- Added [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the
+  model-card index [docs/models/README.md](docs/models/README.md).
+- Documented the current proposal in README, [docs/BENCH.md](docs/BENCH.md),
+  [docs/FAQ.md](docs/FAQ.md) and [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md):
+  `threads="auto"` default (physical cores, capped at 8) and ONNX Runtime CPU as
+  the ceiling for the same ONNX `q8` graph, preprocessing, four modalities and
+  280 image tokens, including the evaluated/rejected alternatives.
+- Tests cover the new documentation, example scripts, mkdocs navigation and
+  local Markdown links.
+
 ## 0.1.0 — first implementation
 
 - Core: `EmbeddingModel` with universal raw embeddings by default and optional

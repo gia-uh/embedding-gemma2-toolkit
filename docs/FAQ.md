@@ -60,3 +60,29 @@ to run.
 The ONNX CPU path needs only `onnxruntime`, `tokenizers`, `Pillow` and NumPy;
 the preprocessing contract was ported into `adapters/processor.py`. This keeps
 install size and startup light and avoids fp16/bf16 PyTorch pitfalls.
+
+**What does `threads="auto"` do?**
+It picks one thread per physical core available to the process, capped at 8
+(ORT's CPU kernels stop scaling well before high core counts). Pass a positive
+integer to override it: `EmbeddingModel(..., threads=4)`, `etk embed --threads 4`,
+`etk serve --threads 4` or `etk config set threads 4`. The default is `auto`
+for the library, CLI and server.
+
+**Why is ONNX Runtime the only engine? Can we make CPU faster?**
+Under the current contract — same pinned ONNX `q8` graph, same preprocessing,
+four modalities and 280 image tokens — ONNX Runtime CPU is the ceiling: its
+portable session options gave no gain and the bottleneck is the 8-bit
+`MatMulNBits` kernel (plus `MultiHeadAttention`). OpenVINO was faster on vision
+(~1.48×) but broke text parity (cosine 0.811); `accuracy_level=4` gave only
+1.12× and changed vectors (cosine 0.99933); LiteRT-LM limits image tokens to
+140, has no video in `EmbeddingEngine` and audio only in the 740M; CPU-Max/GGUF
+is not a general library and targets AVX-VNNI; requantization/QDQ creates a
+different model. All were rejected and are not retried. The measured state and
+full evidence are in [BENCH.md](BENCH.md#threads-and-cpu-performance-boundary).
+
+**Would requantizing the ONNX to QDQ make it faster?**
+It would create another quantized model with different effective weights,
+scales and numerical errors, so it is not an equivalent optimization and would
+require re-embedding and revalidation. It is out of scope unless explicitly
+authorized. The pinned `q8` weights, quantization and preprocessing stay
+unchanged.

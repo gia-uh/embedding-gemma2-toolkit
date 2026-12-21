@@ -30,6 +30,26 @@ lazy ONNX sessions, thin CLI/REST projections over the same core.
 > `onnxruntime>=1.32` is required for the quantized graphs. See
 > `docs/models/embeddinggemma-2.md` and `docs/BENCH.md`.
 
+## Documentation map
+
+| If you want to… | Read |
+| --- | --- |
+| Go from install to a first embedding | [Quickstart](docs/QUICKSTART.md) |
+| Run copyable library, CLI and REST examples | [Examples](docs/EXAMPLES.md) |
+| Understand the architecture and contracts | [Core](docs/CORE.md) |
+| Use the Python API in depth | [Library guide](docs/LIBRARY.md) |
+| Use the command line | [CLI](docs/CLI.md) |
+| Call the REST service | [REST](docs/REST.md) |
+| Download, inspect or choose a model | [Models](docs/MODELS.md) · [Variants](docs/VARIANTS.md) · [Model card](docs/models/embeddinggemma-2.md) |
+| Choose universal vs task recipes | [Recipes](docs/RECIPES.md) |
+| Keep universal and optimized views | [Hybrid views](docs/HYBRID.md) |
+| Export, update and search an index | [Export & retrieval](docs/EXPORT.md) |
+| Operate a server | [Operations](docs/OPERATIONS.md) |
+| Reproduce latency and parity | [Benchmarks](docs/BENCH.md) |
+| Fix a problem / check a term | [Troubleshooting](docs/TROUBLESHOOTING.md) · [FAQ](docs/FAQ.md) · [Glossary](docs/GLOSSARY.md) |
+| Build or publish a release | [Release](docs/RELEASE.md) |
+| Contribute or report a vulnerability | [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) |
+
 ## Install
 
 Python ≥ 3.12. The base package keeps dependencies small; runtime extras:
@@ -39,8 +59,11 @@ Python ≥ 3.12. The base package keeps dependencies small; runtime extras:
 pip install -e ".[onnx]"          # ONNX Runtime, tokenizers, Pillow
 pip install -e ".[onnx,media]"    # + soundfile (audio files) and av (video files)
 pip install -e ".[onnx,server]"   # + FastAPI/uvicorn for `etk serve`
-pip install -e ".[all]" 2>/dev/null || true  # (use the explicit extras above)
 ```
+
+There is no umbrella extra: combine the extras you need explicitly as shown
+above (for everything in one environment:
+`pip install -e ".[onnx,media,server]"`).
 
 Runtime extras:
 
@@ -200,6 +223,37 @@ views (no text prefix). A view stores native 768d vectors, so
 `set_dimensions(view, 256)` changes the effective MRL dimension without
 re-embedding.
 
+## CPU threads and performance boundary (current proposal)
+
+`threads="auto"` is the default everywhere: the engine uses one thread per
+physical core available to the process, capped at 8. Override it per model
+(`EmbeddingModel(..., threads=4)`), per CLI call (`--threads 4|auto`), server
+(`etk serve --threads ...`) or persistently in config
+(`etk config set threads auto|N`).
+
+The current constraints are explicit: **same ONNX `q8` graph, same
+preprocessing, four modalities and 280 image tokens**. Under those rules, ONNX
+Runtime CPU is the ceiling:
+
+- Clean runs on the audit machine (varies with host load): text ~70 ms,
+  audio ~0.3 s, image ~3.5 s. The bottleneck is ORT's 8-bit `MatMulNBits` kernel
+  (plus `MultiHeadAttention`).
+- Portable ORT session options gave no improvement over the defaults.
+- `accuracy_level=4` gave only 1.12× and changed vectors (final cosine
+  0.99933), so it was not applied.
+- OpenVINO on the same ONNX was faster on vision (~1.48×) but broke text parity
+  (cosine 0.811), so it was rejected.
+- LiteRT-LM trims the contract (140 image tokens max, no video in its embedding
+  engine, audio only in the 740M), CPU-Max/GGUF is not a general library and
+  targets AVX-VNNI, and requantization/QDQ creates a different model (different
+  weights/scales/vectors), so all were rejected.
+
+Details, numbers and the rejected-experiment log are in
+[docs/BENCH.md](docs/BENCH.md#threads-and-cpu-performance-boundary) and
+[docs/FAQ.md](docs/FAQ.md). The default and the pinned `q8` artifacts remain
+unchanged until a future ONNX Runtime kernel or an explicit engine/quantization
+decision changes them.
+
 ## Export, retrieval and filters (v0.2)
 
 `export_corpus(model, corpus_dir, "index.jsonl", ExportConfig(...))` scans a
@@ -241,24 +295,32 @@ src/embedding_toolkit/
   formats.py exporter.py retrieval.py filters.py views.py   # v0.2
 bench/     run.py  load.py  suites/  results/
 tests/     unit + REST + CLI + fuzz tests (integration opt-in)
-docs/      guides and model card
-examples/  quickstart.py  hybrid_views.py  export_search.py
+docs/      guides, examples guide and model card
+examples/  quickstart.py  multimodal.py  classify.py
+           hybrid_views.py  export_search.py
 ```
 
-## Tests
+## Tests and development
 
 ```bash
-pip install -e ".[onnx,media,server]" pytest httpx
+pip install -e ".[onnx,media,server]" pytest httpx ruff
 pytest                        # fast suite; no model download, no network
 pytest -m integration         # opt-in; needs a downloaded variant in the cache
+ruff check src tests bench examples
 ```
 
 The fast suite uses deterministic in-process adapters and covers catalog and
 hash pinning, prefix contract, processor geometry/mel/SSCP math, adapter feed
 shapes, truncation/MRL, CLI, REST contracts, auth/rate/body limits, hybrid
-views, exports/incremental export, retrieval/filters and malformed REST inputs.
-Real-model parity/latency is measured by `bench/run.py` once a variant is
-downloaded.
+views, exports/incremental export, retrieval/filters, malformed REST inputs and
+documentation/example checks. Real-model parity/latency is measured by
+`bench/run.py` once a variant is downloaded; current results are in
+`bench/results/` and [docs/BENCH.md](docs/BENCH.md).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, code and
+model-admission rules, and [SECURITY.md](SECURITY.md) for the security model.
+Runnable examples live in the `examples/` directory and are documented in
+[docs/EXAMPLES.md](docs/EXAMPLES.md).
 
 ## Licenses
 

@@ -57,6 +57,10 @@ with EmbeddingModel("embeddinggemma-2", variant="q8") as model:
   `frames`).
 - Hidden files/directories are skipped; unknown extensions ignored; files whose
   modality is not in `modalities` are ignored.
+- Text/code files are embedded as raw text, so literal `<|image|>`, `<|video|>`
+  or `<|audio|>` markers inside a text-only file are treated as media
+  placeholders and rejected unless matching media are supplied; keep such
+  snippets out of exported corpora.
 - **Incremental**: when `incremental=True` and the output exists with a
   compatible space, records for files with unchanged `mtime_ns` and `size`
   are reused, changed/new files are embedded, deleted files disappear.
