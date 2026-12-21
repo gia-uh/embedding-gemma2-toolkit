@@ -155,6 +155,30 @@ def test_performance_boundary_is_documented() -> None:
     assert "140" in faq and "280" in faq
 
 
+def test_packaging_metadata_and_pypi_safe_readme() -> None:
+    import tomllib
+
+    from embedding_toolkit import __version__
+
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))[
+        "project"
+    ]
+    assert project["name"] == "embedding-gemma2-toolkit"
+    assert project["version"] == __version__ == "0.1.0"
+    assert project["license"] == "MIT"
+    assert project["scripts"]["etk"] == "embedding_toolkit.cli:main"
+    assert (ROOT / "src" / "embedding_toolkit" / "py.typed").is_file()
+    assert (ROOT / ".github" / "workflows" / "release.yml").is_file()
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    links = re.findall(r"\]\(([^)]+)\)", readme)
+    relative = [
+        link
+        for link in links
+        if not link.startswith(("http://", "https://", "#", "mailto:"))
+    ]
+    assert relative == []
+
+
 def test_bench_suite_is_valid_jsonl() -> None:
     lines = [
         line

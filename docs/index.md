@@ -11,6 +11,7 @@ Co-developed by [GIA-UH](https://github.com/gia-uh) and
 [Quickstart](QUICKSTART.md){ .md-button .md-button--primary }
 [Installation](INSTALLATION.md){ .md-button }
 
+[![PyPI](https://img.shields.io/pypi/v/embedding-gemma2-toolkit.svg)](https://pypi.org/project/embedding-gemma2-toolkit/)
 [![CI](https://github.com/gia-uh/embedding-gemma2-toolkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gia-uh/embedding-gemma2-toolkit/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://github.com/gia-uh/embedding-gemma2-toolkit)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/LICENSE)
@@ -62,9 +63,10 @@ Co-developed by [GIA-UH](https://github.com/gia-uh) and
 ## Install
 
 ```bash
-pip install -e ".[onnx]"            # inference, tokenizer, image preprocessing
-pip install -e ".[onnx,media]"      # + soundfile (audio) and av (video)
-pip install -e ".[onnx,server]"     # + FastAPI/uvicorn REST server
+pip install embedding-gemma2-toolkit                 # base: catalog, CLI, config
+pip install "embedding-gemma2-toolkit[onnx]"         # inference, tokenizer, image preprocessing
+pip install "embedding-gemma2-toolkit[onnx,media]"   # + soundfile (audio) and av (video)
+pip install "embedding-gemma2-toolkit[onnx,server]"  # + FastAPI/uvicorn REST server
 ```
 
 Python ≥ 3.12 and `onnxruntime>=1.32` are required for the quantized graphs.

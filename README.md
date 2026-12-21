@@ -1,10 +1,14 @@
 # embedding-gemma2-toolkit
 
+[![PyPI](https://img.shields.io/pypi/v/embedding-gemma2-toolkit.svg?style=flat-square)](https://pypi.org/project/embedding-gemma2-toolkit/)
+[![CI](https://github.com/gia-uh/embedding-gemma2-toolkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gia-uh/embedding-gemma2-toolkit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/LICENSE)
+
 Local-first Python toolkit for **EmbeddingGemma 2** on **ONNX Runtime CPU**:
 one engine, four quantization variants of the same multimodal model, a typed
 library, a CLI (`etk`) and an optional REST server (`/v1/embeddings` and
 `/v1/embed`). Follows the architecture and conventions of
-[`decision-toolkit`](../decision-toolkit): curated catalog, owned model cache,
+[`decision-toolkit`](https://github.com/gia-uh/decision-toolkit): curated catalog, owned model cache,
 lazy ONNX sessions, thin CLI/REST projections over the same core.
 
 - **One model family:** `embeddinggemma-2` (740M, Apache-2.0) from
@@ -34,36 +38,44 @@ lazy ONNX sessions, thin CLI/REST projections over the same core.
 
 | If you want to… | Read |
 | --- | --- |
-| Go from install to a first embedding | [Quickstart](docs/QUICKSTART.md) |
-| Run copyable library, CLI and REST examples | [Examples](docs/EXAMPLES.md) |
-| Understand the architecture and contracts | [Core](docs/CORE.md) |
-| Use the Python API in depth | [Library guide](docs/LIBRARY.md) |
-| Use the command line | [CLI](docs/CLI.md) |
-| Call the REST service | [REST](docs/REST.md) |
-| Download, inspect or choose a model | [Models](docs/MODELS.md) · [Variants](docs/VARIANTS.md) · [Model card](docs/models/embeddinggemma-2.md) |
-| Choose universal vs task recipes | [Recipes](docs/RECIPES.md) |
-| Keep universal and optimized views | [Hybrid views](docs/HYBRID.md) |
-| Export, update and search an index | [Export & retrieval](docs/EXPORT.md) |
-| Operate a server | [Operations](docs/OPERATIONS.md) |
-| Reproduce latency and parity | [Benchmarks](docs/BENCH.md) |
-| Fix a problem / check a term | [Troubleshooting](docs/TROUBLESHOOTING.md) · [FAQ](docs/FAQ.md) · [Glossary](docs/GLOSSARY.md) |
-| Build or publish a release | [Release](docs/RELEASE.md) |
-| Contribute or report a vulnerability | [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) |
+| Go from install to a first embedding | [Quickstart](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/QUICKSTART.md) |
+| Run copyable library, CLI and REST examples | [Examples](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/EXAMPLES.md) |
+| Understand the architecture and contracts | [Core](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/CORE.md) |
+| Use the Python API in depth | [Library guide](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/LIBRARY.md) |
+| Use the command line | [CLI](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/CLI.md) |
+| Call the REST service | [REST](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/REST.md) |
+| Download, inspect or choose a model | [Models](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/MODELS.md) · [Variants](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/VARIANTS.md) · [Model card](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/models/embeddinggemma-2.md) |
+| Choose universal vs task recipes | [Recipes](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/RECIPES.md) |
+| Keep universal and optimized views | [Hybrid views](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/HYBRID.md) |
+| Export, update and search an index | [Export & retrieval](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/EXPORT.md) |
+| Operate a server | [Operations](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/OPERATIONS.md) |
+| Reproduce latency and parity | [Benchmarks](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/BENCH.md) |
+| Fix a problem / check a term | [Troubleshooting](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/TROUBLESHOOTING.md) · [FAQ](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/FAQ.md) · [Glossary](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/GLOSSARY.md) |
+| Build or publish a release | [Release](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/RELEASE.md) |
+| Contribute or report a vulnerability | [Contributing](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/CONTRIBUTING.md) · [Security](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/SECURITY.md) |
 
 ## Install
 
-Python ≥ 3.12. The base package keeps dependencies small; runtime extras:
+Python ≥ 3.12. The package is published as `embedding-gemma2-toolkit` on
+PyPI; the base package keeps dependencies small and runtime extras are
+opt-in:
 
 ```bash
-# From this checkout
-pip install -e ".[onnx]"          # ONNX Runtime, tokenizers, Pillow
-pip install -e ".[onnx,media]"    # + soundfile (audio files) and av (video files)
-pip install -e ".[onnx,server]"   # + FastAPI/uvicorn for `etk serve`
+pip install embedding-gemma2-toolkit                # base: catalog, CLI and config (no inference runtime)
+pip install "embedding-gemma2-toolkit[onnx]"        # ONNX Runtime, tokenizers, Pillow
+pip install "embedding-gemma2-toolkit[onnx,media]"  # + soundfile (audio files) and av (video files)
+pip install "embedding-gemma2-toolkit[onnx,server]" # + FastAPI/uvicorn for `etk serve`
+```
+
+From a source checkout, use the editable form:
+
+```bash
+pip install -e ".[onnx]"
+pip install -e ".[onnx,media,server]"
 ```
 
 There is no umbrella extra: combine the extras you need explicitly as shown
-above (for everything in one environment:
-`pip install -e ".[onnx,media,server]"`).
+above.
 
 Runtime extras:
 
@@ -249,8 +261,8 @@ Runtime CPU is the ceiling:
   weights/scales/vectors), so all were rejected.
 
 Details, numbers and the rejected-experiment log are in
-[docs/BENCH.md](docs/BENCH.md#threads-and-cpu-performance-boundary) and
-[docs/FAQ.md](docs/FAQ.md). The default and the pinned `q8` artifacts remain
+[docs/BENCH.md](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/BENCH.md#threads-and-cpu-performance-boundary) and
+[docs/FAQ.md](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/FAQ.md). The default and the pinned `q8` artifacts remain
 unchanged until a future ONNX Runtime kernel or an explicit engine/quantization
 decision changes them.
 
@@ -315,19 +327,19 @@ shapes, truncation/MRL, CLI, REST contracts, auth/rate/body limits, hybrid
 views, exports/incremental export, retrieval/filters, malformed REST inputs and
 documentation/example checks. Real-model parity/latency is measured by
 `bench/run.py` once a variant is downloaded; current results are in
-`bench/results/` and [docs/BENCH.md](docs/BENCH.md).
+`bench/results/` and [docs/BENCH.md](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/BENCH.md).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, code and
-model-admission rules, and [SECURITY.md](SECURITY.md) for the security model.
+See [CONTRIBUTING.md](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/CONTRIBUTING.md) for the development workflow, code and
+model-admission rules, and [SECURITY.md](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/SECURITY.md) for the security model.
 Runnable examples live in the `examples/` directory and are documented in
-[docs/EXAMPLES.md](docs/EXAMPLES.md).
+[docs/EXAMPLES.md](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/docs/EXAMPLES.md).
 
 ## License
 
-The toolkit code is licensed under the **MIT License** (see [`LICENSE`](LICENSE)).
+The toolkit code is licensed under the **MIT License** (see [`LICENSE`](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/LICENSE)).
 EmbeddingGemma 2 and its ONNX conversion are Apache-2.0; preprocessing math
 follows HuggingFace Transformers (Apache-2.0). See
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+[`THIRD_PARTY_NOTICES.md`](https://github.com/gia-uh/embedding-gemma2-toolkit/blob/main/THIRD_PARTY_NOTICES.md).
 
 ---
 

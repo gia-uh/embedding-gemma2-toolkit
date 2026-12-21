@@ -10,9 +10,13 @@ Python ≥ 3.12 is required. The repository convention is a local `.venv/`:
 
 ```bash
 python3 -m venv --system-site-packages .venv
-.venv/bin/python -m pip install -e ".[onnx,media,server]" pytest httpx ruff
+.venv/bin/python -m pip install -e ".[onnx,media,server]" \
+  pytest httpx ruff "build>=1.2" "twine>=7.0"
 .venv/bin/etk --version
 ```
+
+Release builds need `twine>=7.0` because Hatchling emits
+`Metadata-Version: 2.5` (PEP 639); older Twine releases reject that metadata.
 
 `onnxruntime>=1.32` is required for the quantized graphs (`GatherBlockQuantized`
 `bits` attribute); older runtimes fail to open them.
@@ -55,8 +59,11 @@ python -m pip install mkdocs-material
 mkdocs build --strict
 ```
 
-CI runs the fast suite on Python 3.12 and 3.13. The tag-triggered release
-workflow builds and publishes the wheel; see [RELEASE.md](docs/RELEASE.md).
+CI runs lint, the fast suite on Python 3.12 and 3.13, and a package job that
+builds the wheel and installs it in a clean venv. The tag-triggered release
+workflow publishes to TestPyPI, verifies, publishes to PyPI and creates the
+GitHub release; see [RELEASE.md](docs/RELEASE.md) for the trusted-publisher
+setup and tagging steps.
 
 ## Code rules
 

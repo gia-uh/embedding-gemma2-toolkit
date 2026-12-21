@@ -3,10 +3,11 @@
 ## 1. Install
 
 ```bash
-cd embedding-gemma2-toolkit
-pip install -e ".[onnx,media,server]"
+pip install "embedding-gemma2-toolkit[onnx,media,server]"
 etk doctor --json
 ```
+
+From a source checkout use `pip install -e ".[onnx,media,server]"` instead.
 
 ## 2. Inspect the catalog and download one variant
 

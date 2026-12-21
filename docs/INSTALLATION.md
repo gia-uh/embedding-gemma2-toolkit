@@ -9,6 +9,27 @@
   environment and re-run `etk models verify`.
 - The ONNX model variant you want to use, stored in the toolkit cache.
 
+## Extras
+
+| Extra | Packages | Purpose |
+|---|---|---|
+| base | `huggingface_hub`, `numpy`, `PyYAML` | catalog, cache, manifests, filters, CLI/config |
+| `[onnx]` | `onnxruntime>=1.32`, `tokenizers`, `Pillow` | inference, tokenizer, image preprocessing |
+| `[media]` | `soundfile`, `av` | decoding audio/video files or bytes |
+| `[server]` | `fastapi`, `uvicorn[standard]`, `python-multipart` | REST server |
+| `[tracing]` | `opentelemetry-api` | optional OTel spans |
+
+## From PyPI
+
+```bash
+pip install embedding-gemma2-toolkit                 # base
+pip install "embedding-gemma2-toolkit[onnx]"         # inference + text/image preprocessing
+pip install "embedding-gemma2-toolkit[onnx,media]"   # + audio/video decoding
+pip install "embedding-gemma2-toolkit[onnx,server]"  # + REST server
+```
+
+## From a source checkout
+
 On Debian/Ubuntu Python is often marked externally managed (PEP 668); create a
 local virtualenv (the repository convention is `.venv/`):
 
@@ -17,16 +38,6 @@ python3 -m venv --system-site-packages .venv
 .venv/bin/python -m pip install -e ".[onnx,media,server]"
 .venv/bin/etk --version
 ```
-
-## Extras
-
-| Extra | Packages | Purpose |
-|---|---|---|
-| base | `huggingface_hub`, `numpy`, `PyYAML` | catalog, cache, manifests, filters |
-| `[onnx]` | `onnxruntime>=1.32`, `tokenizers`, `Pillow` | inference, tokenizer, image preprocessing |
-| `[media]` | `soundfile`, `av` | decoding audio/video files or bytes |
-| `[server]` | `fastapi`, `uvicorn[standard]`, `python-multipart` | REST server |
-| `[tracing]` | `opentelemetry-api` | optional OTel spans |
 
 ```bash
 pip install -e ".[onnx]"
