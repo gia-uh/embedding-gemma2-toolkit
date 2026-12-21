@@ -81,14 +81,15 @@ curl -s http://127.0.0.1:8016/health
 
 ## Trusted publishing
 
-Configure two GitHub environments in the repository:
+The repository has two GitHub environments configured:
 
 | Environment | Use |
 | --- | --- |
 | `testpypi` | TestPyPI publish |
-| `pypi` | real PyPI publish; add required reviewers so a tag cannot publish unreviewed |
+| `pypi` | real PyPI publish; requires manual approval from `yudivian` so a tag cannot publish unreviewed |
 
-For each environment, configure a PyPI trusted publisher with:
+For each environment, configure a PyPI trusted publisher from the logged-in
+PyPI/TestPyPI web UI (PyPI has no API/CLI for publishing settings) with:
 
 - owner: `gia-uh`
 - repository: `embedding-gemma2-toolkit`
@@ -167,6 +168,8 @@ publishing to PyPI or creating a GitHub release.
   <https://pypi.org/project/embedding-gemma2-toolkit/0.1.0/>. It was uploaded
   directly with scoped API tokens because the Trusted Publishers were not yet
   configured; the artifacts were built from commit `e5e3cde` and verified by a
-  clean install from both indexes. Before the next tag, configure the
-  `testpypi` and `pypi` environments and the pending trusted publishers
-  described above so `release.yml` can publish via OIDC.
+  clean install from both indexes.
+- GitHub environments `testpypi` and `pypi` (manual reviewer `yudivian`) are
+  configured. Only the pending trusted publishers on PyPI/TestPyPI remain to be
+  added from the logged-in web UI before the next tag can use `release.yml` via
+  OIDC.
