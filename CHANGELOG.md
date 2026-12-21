@@ -69,6 +69,8 @@
   and clean wheel install).
 - Added [docs/RELEASE.md](docs/RELEASE.md) with exact build, verification,
   trusted-publisher and tagging steps.
+- Published **0.1.0** to PyPI and TestPyPI on 2026-12-21 and verified clean
+  installs from both indexes.
 
 ### Pending measurements
 

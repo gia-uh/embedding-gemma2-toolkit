@@ -163,6 +163,10 @@ publishing to PyPI or creating a GitHub release.
 
 ## Release status
 
-- **0.1.0**: prepared, built and locally verified; not yet published to
-  TestPyPI or PyPI. Next actions: configure trusted publishers and GitHub
-  environments, then push tag `v0.1.0`.
+- **0.1.0** (2026-12-21): published and verified on PyPI and TestPyPI:
+  <https://pypi.org/project/embedding-gemma2-toolkit/0.1.0/>. It was uploaded
+  directly with scoped API tokens because the Trusted Publishers were not yet
+  configured; the artifacts were built from commit `e5e3cde` and verified by a
+  clean install from both indexes. Before the next tag, configure the
+  `testpypi` and `pypi` environments and the pending trusted publishers
+  described above so `release.yml` can publish via OIDC.
