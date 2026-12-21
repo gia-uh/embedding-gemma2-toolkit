@@ -173,5 +173,8 @@ publishing to PyPI or creating a GitHub release.
 - GitHub environments `testpypi` and `pypi` (manual reviewer `yudivian`) are
   configured, and the trusted publishers on PyPI/TestPyPI are configured for
   this repository and workflow `release.yml`.
-- **0.1.1** (2026-12-21): metadata/documentation refresh that validates the
-  OIDC Trusted Publishing workflow end to end.
+- **0.1.1** (2026-12-21): metadata/documentation refresh; published and
+  verified on TestPyPI and PyPI through the OIDC Trusted Publishing workflow
+  (`release.yml`, manual `pypi` approval, no stored tokens) with GitHub Release
+  artifacts: <https://pypi.org/project/embedding-gemma2-toolkit/0.1.1/> and
+  <https://github.com/gia-uh/embedding-gemma2-toolkit/releases/tag/v0.1.1>.
