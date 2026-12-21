@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -23,8 +24,12 @@ def _png_bytes() -> bytes:
     return buffer.getvalue()
 
 
-def test_health_info_models_catalog_and_metrics(fake_model: EmbeddingModel) -> None:
-    app = create_app(model=fake_model, default_task="similarity")
+def test_health_info_models_catalog_and_metrics(
+    fake_model: EmbeddingModel, tmp_path: Path
+) -> None:
+    app = create_app(
+        model=fake_model, default_task="similarity", home=str(tmp_path / "server-home")
+    )
     with TestClient(app) as client:
         assert client.get("/health").json()["status"] == "ok"
         assert client.get("/v1/health").status_code == 200

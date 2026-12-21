@@ -2,16 +2,28 @@
 
 ## Requirements
 
-- Python ≥ 3.12
-- CPU with ONNX Runtime 1.18+ (no GPU stack required)
-- The ONNX model variant you want to use, stored in the toolkit cache
+- Python ≥ 3.12.
+- **`onnxruntime>=1.32`** is required for the quantized graphs: older runtimes
+  (tested: 1.22.1) reject `com.microsoft.GatherBlockQuantized` with
+  `Unrecognized attribute: bits`. Upgrade `onnxruntime` in the active
+  environment and re-run `etk models verify`.
+- The ONNX model variant you want to use, stored in the toolkit cache.
+
+On Debian/Ubuntu Python is often marked externally managed (PEP 668); create a
+local virtualenv (the repository convention is `.venv/`):
+
+```bash
+python3 -m venv --system-site-packages .venv
+.venv/bin/python -m pip install -e ".[onnx,media,server]"
+.venv/bin/etk --version
+```
 
 ## Extras
 
 | Extra | Packages | Purpose |
 |---|---|---|
 | base | `huggingface_hub`, `numpy`, `PyYAML` | catalog, cache, manifests, filters |
-| `[onnx]` | `onnxruntime`, `tokenizers`, `Pillow` | inference, tokenizer, image preprocessing |
+| `[onnx]` | `onnxruntime>=1.32`, `tokenizers`, `Pillow` | inference, tokenizer, image preprocessing |
 | `[media]` | `soundfile`, `av` | decoding audio/video files or bytes |
 | `[server]` | `fastapi`, `uvicorn[standard]`, `python-multipart` | REST server |
 | `[tracing]` | `opentelemetry-api` | optional OTel spans |

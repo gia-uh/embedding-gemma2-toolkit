@@ -1,0 +1,158 @@
+{
+  "toolkit": "0.1.0",
+  "generated_at": "2026-12-21T02:28:09Z",
+  "platform": "Linux-6.14.6-061406-generic-x86_64-with-glibc2.40",
+  "processor": "x86_64",
+  "python": "3.12.7",
+  "model": "embeddinggemma-2",
+  "suite": "/home/yudivian/Workspace/embedding-gemma2-toolkit/bench/suites/embed_probes.jsonl",
+  "threads": 4,
+  "repeat": 1,
+  "variants": {
+    "q8": {
+      "probes_ok": 14,
+      "errors": [],
+      "latency_ms": {
+        "audio": {
+          "p50": 337.093,
+          "p95": 337.093,
+          "mean": 337.093,
+          "samples": 1
+        },
+        "image": {
+          "p50": 3532.319,
+          "p95": 3532.319,
+          "mean": 3532.319,
+          "samples": 1
+        },
+        "mixed": {
+          "p50": 3632.88,
+          "p95": 3632.88,
+          "mean": 3632.88,
+          "samples": 1
+        },
+        "text": {
+          "p50": 66.757,
+          "p95": 120.922,
+          "mean": 73.604,
+          "samples": 10
+        },
+        "video": {
+          "p50": 5882.067,
+          "p95": 5882.067,
+          "mean": 5882.067,
+          "samples": 1
+        }
+      },
+      "mean_tokens": {
+        "audio": 29.0,
+        "image": 260.0,
+        "mixed": 268.0,
+        "text": 17.6,
+        "video": 494.0
+      }
+    },
+    "q4-a8": {
+      "probes_ok": 14,
+      "errors": [],
+      "latency_ms": {
+        "audio": {
+          "p50": 319.649,
+          "p95": 319.649,
+          "mean": 319.649,
+          "samples": 1
+        },
+        "image": {
+          "p50": 3484.929,
+          "p95": 3484.929,
+          "mean": 3484.929,
+          "samples": 1
+        },
+        "mixed": {
+          "p50": 3793.388,
+          "p95": 3793.388,
+          "mean": 3793.388,
+          "samples": 1
+        },
+        "text": {
+          "p50": 27.851,
+          "p95": 38.233,
+          "mean": 28.455,
+          "samples": 10
+        },
+        "video": {
+          "p50": 6228.298,
+          "p95": 6228.298,
+          "mean": 6228.298,
+          "samples": 1
+        }
+      },
+      "mean_tokens": {
+        "audio": 29.0,
+        "image": 260.0,
+        "mixed": 268.0,
+        "text": 17.6,
+        "video": 494.0
+      },
+      "parity_vs_q8": {
+        "probes": 14,
+        "cosine_mean": 0.987053,
+        "cosine_min": 0.976021,
+        "fraction_ge_0.99": 0.4286,
+        "fraction_ge_0.97": 1.0
+      }
+    },
+    "q4": {
+      "probes_ok": 14,
+      "errors": [],
+      "latency_ms": {
+        "audio": {
+          "p50": 198.593,
+          "p95": 198.593,
+          "mean": 198.593,
+          "samples": 1
+        },
+        "image": {
+          "p50": 4293.339,
+          "p95": 4293.339,
+          "mean": 4293.339,
+          "samples": 1
+        },
+        "mixed": {
+          "p50": 4711.838,
+          "p95": 4711.838,
+          "mean": 4711.838,
+          "samples": 1
+        },
+        "text": {
+          "p50": 30.995,
+          "p95": 41.1,
+          "mean": 32.892,
+          "samples": 10
+        },
+        "video": {
+          "p50": 8407.118,
+          "p95": 8407.118,
+          "mean": 8407.118,
+          "samples": 1
+        }
+      },
+      "mean_tokens": {
+        "audio": 29.0,
+        "image": 260.0,
+        "mixed": 268.0,
+        "text": 17.6,
+        "video": 494.0
+      },
+      "parity_vs_q8": {
+        "probes": 14,
+        "cosine_mean": 0.986914,
+        "cosine_min": 0.974079,
+        "fraction_ge_0.99": 0.4286,
+        "fraction_ge_0.97": 1.0
+      }
+    }
+  },
+  "baseline": "q8",
+  "peak_rss_mb": 6022.9
+}

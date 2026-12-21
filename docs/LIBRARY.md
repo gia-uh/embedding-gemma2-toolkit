@@ -51,7 +51,8 @@ or `role="document"` when calling `embed_text`; `embed_query` /
 `audio`, `video`, `mixed`), `task`, `role`, `title`, `dimensions`,
 `native_dimensions` (768), `normalized` (True), `usage` (`Usage` with
 `text_tokens`, `image_tokens`, `video_tokens`, `audio_tokens`, `total_tokens`,
-`estimated`), `latency_ms`, `truncated`, `warnings`, `model`, `variant`,
+`estimated`; `total_tokens` is the sequence length: text tokens excluding media
+placeholders plus media soft tokens), `latency_ms`, `truncated`, `warnings`, `model`, `variant`,
 `adapter`, `request_id`. `to_dict(include_vector=True,
 encoding_format="float"|"base64")` produces a stable JSON envelope.
 

@@ -27,16 +27,19 @@ probes plus image/audio/video/mixed probes referencing `assets/probe.*`; pass
 `--media-root DIR` or create the assets to include them (missing assets are
 recorded as skipped, not fatal).
 
-### Proposed admission thresholds (to calibrate with the first run)
+### Measured on CPU (2026-12-21, 4 threads, `bench/results/2026-12-21-cpu-q8base.json`)
 
-- default/quality variants: mean cosine vs `fp32` ≥ 0.99 and retrieval
-  retention ≥ 99 %;
-- edge variants: mean cosine ≥ 0.97 and retention ≥ 95 %;
-- latency/RSS recorded in `docs/BENCH.md` and the model card.
+| Variant | Weights | Text p50 | Image p50 | Audio p50 | Video p50 | Parity vs q8 (14 probes, mean/min cosine) |
+|---|---:|---:|---:|---:|---:|---|
+| `q8` ★ | 849.9 MB | 66.8 ms | 3532 ms | 337 ms | 5882 ms | baseline |
+| `q4-a8` | 623.9 MB | 27.9 ms | 3485 ms | 320 ms | 6228 ms | 0.9871 / 0.9760 |
+| `q4` | 473.0 MB | 31.0 ms | 4293 ms | 199 ms | 8407 ms | 0.9869 / 0.9741 |
+| `fp32` | 2928.7 MB | — | — | — | — | not downloaded (stalled, cancelled) |
 
-The upstream model card reports worst-case cosine to fp32 of 0.9997 (`q8`) and
-0.975 (`q4`, text 0.988); those are reference figures, not a substitute for
-CPU measurements on your hardware.
+Media latencies are single samples (image 64×64 = 256 soft tokens; video 4
+frames; audio 1 s) and include preprocessing; treat them as ballpark only.
+Parity is cosine similarity of each probe's vector against `q8`, not task
+quality. `fp32` verification and parity vs `fp32` remain pending.
 
 ## `bench/load.py`
 

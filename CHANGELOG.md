@@ -26,8 +26,16 @@
   without re-embedding) and zero-shot cosine classification.
 - Bench harness (`bench/run.py`, `bench/load.py`, fixed probe suite), docs,
   model card and fast test suite (no downloads, no network).
+- Real CPU verification (2026-12-21): downloaded and verified `q8`, `q4-a8`,
+  `q4` (all SHA256 + three ONNX sessions); integration test and CLI/REST real
+  flows passed; bench vs `q8` recorded in
+  `bench/results/2026-12-21-cpu-q8base.json`.
+- Fixes found with real model: `onnxruntime>=1.32` required for quantized
+  graphs (`GatherBlockQuantized` `bits`); media usage totals no longer
+  double-count placeholder tokens (`total_tokens` now equals sequence length).
 
 ### Pending measurements
 
-- Real-model CPU parity/latency/RSS for `q8`/`q4-a8`/`q4` vs `fp32` was not
-  measured in this environment because weights were not downloaded.
+- `fp32` has not been downloaded/verified (first download stalled on
+  `model.onnx_data` and was cancelled); parity vs `fp32` and Recall@k/MRR/nDCG
+  task-quality ablations remain pending.

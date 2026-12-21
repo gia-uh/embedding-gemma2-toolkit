@@ -32,5 +32,10 @@ PyTorch); ONNX Runtime CPU graphs here consume `float32` inputs and outputs.
   scripts). The model card numbers are upstream reference, not a substitute for
   your own measurement.
 
+**Measured on CPU (2026-12-21):** `q4-a8` and `q4` matched `q8` with mean
+cosine 0.9871 / 0.9869 (min 0.9760 / 0.9741) over 14 probes, with text p50
+27.9/31.0 ms vs 66.8 ms for `q8`; see `docs/BENCH.md`. `fp32` verification and
+parity vs `fp32` remain pending (download stalled and was cancelled).
+
 `etk config set device cpu` is the only supported device. `threads` sets ONNX
 Runtime intra-op threads.

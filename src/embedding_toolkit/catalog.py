@@ -312,7 +312,16 @@ class ModelInfo:
         }
 
 
-def _build_variant(name: str, *, role: str, quant: str, notes: str) -> Variant:
+def _build_variant(
+    name: str,
+    *,
+    role: str,
+    quant: str,
+    notes: str,
+    verified_at: str | None = None,
+    latency_ms_p50: float | None = None,
+    parity: dict[str, object] | None = None,
+) -> Variant:
     weights = _WEIGHT_FILES[name]
     files: dict[str, str] = {}
     extra: list[str] = []
@@ -338,6 +347,9 @@ def _build_variant(name: str, *, role: str, quant: str, notes: str) -> Variant:
         revision=REVISION,
         extra_files=tuple(extra),
         notes=notes,
+        verified_at=verified_at,
+        latency_ms_p50=latency_ms_p50,
+        parity=parity,
         sha256=sha256,
         extra_sha256=extra_sha256,
     )
@@ -348,25 +360,61 @@ VARIANTS: tuple[Variant, ...] = (
         "q8",
         role="default",
         quant="text=q8,vision=q8,audio=q8",
-        notes="Recommended CPU default: near-fp32 parity (~850 MB of weights).",
+        notes=(
+            "Recommended CPU default (~850 MB weights). Verified on CPU (hashes + sessions); "
+            "text p50 66.8 ms/embed on the probe suite; baseline for parity measurements."
+        ),
+        verified_at="2026-12-21",
+        latency_ms_p50=66.757,
     ),
     _build_variant(
         "q4-a8",
         role="edge",
         quant="text=q4,vision=q4,audio=q8",
-        notes="Balanced edge build: 4-bit text/vision, 8-bit audio (audio is most sensitive to 4-bit).",
+        notes=(
+            "Balanced edge build: 4-bit text/vision, 8-bit audio. Verified on CPU; "
+            "measured vs q8: mean cosine 0.9871 (min 0.9760, 14 probes); text p50 27.9 ms."
+        ),
+        verified_at="2026-12-21",
+        latency_ms_p50=27.851,
+        parity={
+            "baseline": "q8",
+            "probes": 14,
+            "cosine_mean": 0.987053,
+            "cosine_min": 0.976021,
+            "fraction_ge_0.99": 0.4286,
+            "fraction_ge_0.97": 1.0,
+            "source": "bench/results/2026-12-21-cpu-q8base.json",
+        },
     ),
     _build_variant(
         "q4",
         role="edge",
         quant="text=q4,vision=q4,audio=q4",
-        notes="Smallest CPU build (~472 MB of weights); measure quality on your corpus.",
+        notes=(
+            "Smallest CPU build (~472 MB weights). Verified on CPU; measured vs q8: "
+            "mean cosine 0.9869 (min 0.9741, 14 probes); text p50 31.0 ms."
+        ),
+        verified_at="2026-12-21",
+        latency_ms_p50=30.995,
+        parity={
+            "baseline": "q8",
+            "probes": 14,
+            "cosine_mean": 0.986914,
+            "cosine_min": 0.974079,
+            "fraction_ge_0.99": 0.4286,
+            "fraction_ge_0.97": 1.0,
+            "source": "bench/results/2026-12-21-cpu-q8base.json",
+        },
     ),
     _build_variant(
         "fp32",
         role="quality",
         quant="text=fp32,vision=fp32,audio=fp32",
-        notes="Full-precision reference (~2.9 GB of weights); the parity baseline.",
+        notes=(
+            "Full-precision reference (~2.9 GB weights). Not yet verified in the cache: "
+            "the first download stalled on model.onnx_data and was cancelled; parity vs fp32 pending."
+        ),
     ),
 )
 
@@ -387,8 +435,9 @@ EMBEDDINGGEMMA2 = CatalogModel(
     notes=(
         "Single ONNX engine on CPUExecutionProvider. Universal mode without prefixes is the "
         "default; task prefixes are opt-in text-only recipes. Weight files and SHA256 are pinned "
-        "to the upstream revision; CPU parity/latency measurements are pending a real download "
-        "(see docs/models/embeddinggemma-2.md)."
+        "to the upstream revision. q8, q4-a8 and q4 were downloaded and verified on CPU "
+        "(2026-12-21) and smoke-tested; parity vs fp32 is still pending (fp32 download stalled "
+        "and was cancelled) — see docs/models/embeddinggemma-2.md and docs/BENCH.md."
     ),
     repo=REPO,
     revision=REVISION,

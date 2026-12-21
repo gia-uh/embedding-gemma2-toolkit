@@ -261,7 +261,11 @@ def test_adapter_image_only_runs_vision_once_and_slices_features(
     assert np.array_equal(text_feed["image_features"][0], features[0])
     assert text_feed["image_features"][-1, 0] == features[255, 0]
     assert encoded.usage.image_tokens == 256
-    assert encoded.usage.text_tokens == text_feed["input_ids"].shape[1]
+    assert (
+        encoded.usage.text_tokens + encoded.usage.image_tokens
+        == text_feed["input_ids"].shape[1]
+    )
+    assert encoded.usage.text_tokens < encoded.usage.image_tokens
     assert encoded.modality == "image"
 
 
@@ -278,6 +282,10 @@ def test_adapter_mixed_and_truncation_feature_alignment(tmp_path: Path) -> None:
     text_feed = engine.feeds["text"][0]
     assert text_feed["image_features"].shape[0] == encoded.usage.image_tokens
     assert 0 < encoded.usage.image_tokens <= 256
+    assert (
+        encoded.usage.text_tokens + encoded.usage.image_tokens
+        == text_feed["input_ids"].shape[1]
+    )
     assert encoded.truncated is True
     assert encoded.warnings
     assert encoded.modality == "mixed"

@@ -54,11 +54,27 @@ and `q4f16` exist upstream for GPU/WebGPU and are not catalogued for CPU.
   audio inputs `input_features`, `input_features_mask` → `audio_features`.
 - SHA256 hashes of all catalogued files were collected from the pinned upstream
   revision.
-- **Not yet measured in this repository:** full-weight CPU parity, latency,
-  RSS and task-quality ablations. Weights were not downloaded when this first
-  version was implemented. `evidence`, `latency_ms_p50`, `parity` and
-  `verified_at` remain unset in the catalog until `bench/run.py` is run on
-  actual cached variants and `etk models verify` succeeds.
+- **Verified on CPU on 2026-12-21:** `q8`, `q4-a8` and `q4` were downloaded,
+  matched every pinned SHA256, opened all three ONNX sessions, passed
+  `pytest -m integration` (q8) and real CLI/REST smoke flows. `onnxruntime`
+  **1.32.0** was required (1.22.1 rejected `GatherBlockQuantized` attribute
+  `bits`); `onnxruntime>=1.32` is now the declared floor.
+- Smoke outputs (q8): query/doc Mars ranking put Mars first (scores 0.8535
+  Mars vs 0.6754–0.7773 others); MRL 256d unit norm; image/audio/video/mixed
+  embedding paths return unit 768d vectors; usage totals equal the sequence
+  length (e.g. 64×64 image: 4 text/boundary tokens + 256 image tokens = 260).
+- **Bench (CPU, 4 threads, 2026-12-21, `bench/results/2026-12-21-cpu-q8base.json`):**
+  `q8` text p50 66.8 ms; `q4-a8` text p50 27.9 ms; `q4` text p50 31.0 ms
+  (single sample latencies are noisy). Parity **vs q8** over 14 probes (10 text
+  + image/audio/video/mixed): `q4-a8` mean cosine 0.9871 (min 0.9760, 100% ≥
+  0.97), `q4` mean 0.9869 (min 0.9741, 100% ≥ 0.97). Single-variant process
+  peak RSS: q8 ~822 MB, q4-a8 ~624 MB, q4 ~762 MB. Bench with three variants
+  loaded together peaked at 6.0 GB RSS.
+- **Not yet measured:** parity **vs fp32**, and Recall@k/MRR/nDCG task quality.
+  The first `fp32` download stalled on `model.onnx_data` (0 bytes after 15 min)
+  and was cancelled/cleaned; `fp32` remains uncached and `verified_at` unset.
+  `verified_at`/`latency`/`parity` for the other three variants are populated in
+  the catalog from the evidence above.
 
 ## Known limitations
 

@@ -12,6 +12,12 @@ Install the runtime extra: `pip install -e ".[onnx]"`. Audio/video file
 decoding additionally needs `.[media]` (`soundfile`, `av`); the REST server
 needs `.[server]`.
 
+## `INVALID_GRAPH ... GatherBlockQuantized ... Unrecognized attribute: bits`
+
+The quantized EmbeddingGemma 2 graphs need `onnxruntime>=1.32`. Upgrade the
+runtime in the active environment (`pip install -U "onnxruntime>=1.32"`) and
+run `etk models verify embeddinggemma-2 --variant q8` again.
+
 ## `media_decode_error`
 
 Audio files are decoded to mono and resampled to 16 kHz with `soundfile`; video

@@ -264,8 +264,9 @@ class EmbeddingGemma2Adapter:
         if not np.all(np.isfinite(vector)):
             raise BackendFailureError("text graph returned non-finite embedding values")
         final = truncate_and_normalize(vector, request.dimensions)
+        media_tokens = needed_image + needed_video + needed_audio
         usage = Usage(
-            text_tokens=int(prepared.text_tokens),
+            text_tokens=max(0, int(prepared.text_tokens) - media_tokens),
             image_tokens=needed_image,
             video_tokens=needed_video,
             audio_tokens=needed_audio,

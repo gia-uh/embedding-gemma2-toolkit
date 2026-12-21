@@ -22,10 +22,12 @@ Admission/verification pipeline (see `ModelStore.verify` and `bench/run.py`):
 5. Model card (`docs/models/embeddinggemma-2.md`) records evidence and
    limitations.
 
-> In this first version, hashes and graph I/O names were verified against the
-> pinned upstream files during design, but full-weight parity/latency on CPU has
-> **not** been measured yet (no weights downloaded). `verified_at`/`parity`/
-> `latency_ms_p50` in the catalog remain empty until that run.
+> After the first real downloads (2026-12-21), `q8`, `q4-a8` and `q4` were
+> hash/session verified on CPU; `fp32` download stalled on `model.onnx_data` and
+> was cancelled, so `fp32` stays unverified and parity vs `fp32` pending.
+> `verified_at`, `latency_ms_p50` and `parity` (vs `q8`, 14 probes) are filled
+> for the three verified variants from `bench/results/2026-12-21-cpu-q8base.json`.
+> `onnxruntime>=1.32` is required (1.22.1 fails on quantized graphs).
 
 ## Model identity
 

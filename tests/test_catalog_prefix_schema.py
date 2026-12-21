@@ -29,6 +29,11 @@ def test_catalog_has_one_engine_and_four_variants() -> None:
     assert model.license == "Apache-2.0"
     assert [variant.name for variant in model.variants] == ["q8", "q4-a8", "q4", "fp32"]
     assert model.default_variant is not None and model.default_variant.name == "q8"
+    by_name = {variant.name: variant for variant in model.variants}
+    assert by_name["q8"].verified_at == "2026-12-21"
+    assert by_name["q4-a8"].parity and by_name["q4-a8"].parity["baseline"] == "q8"
+    assert by_name["q4"].verified_at == "2026-12-21"
+    assert by_name["fp32"].verified_at is None and by_name["fp32"].parity is None
     roles = {variant.name: variant.role for variant in model.variants}
     assert roles == {"q8": "default", "q4-a8": "edge", "q4": "edge", "fp32": "quality"}
     for variant in model.variants:

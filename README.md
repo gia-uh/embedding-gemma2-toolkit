@@ -23,11 +23,12 @@ lazy ONNX sessions, thin CLI/REST projections over the same core.
 - **Versioned exports, retrieval helpers and filters (v0.2)**, plus zero-shot
   classification by cosine similarity (not calibrated probabilities).
 
-> **Status: 0.1.0 first implementation.** The ONNX contract, pinned SHA256
-> hashes, catalog and tests are in place. The model weights were **not**
-> downloaded while building this version; CPU parity/latency numbers for
-> `q4-a8`/`q4`/`q8` on `CPUExecutionProvider` are still pending the first real
-> download and `bench/run.py` run. See `docs/models/embeddinggemma-2.md`.
+> **Status (2026-12-21):** `q8`, `q4-a8` and `q4` were downloaded, hash/session
+> verified and tested on CPU with real weights (CLI, REST, integration test,
+> bench). `fp32` was **not** verified: its first download stalled on
+> `model.onnx_data` and was cancelled; parity vs `fp32` is still pending.
+> `onnxruntime>=1.32` is required for the quantized graphs. See
+> `docs/models/embeddinggemma-2.md` and `docs/BENCH.md`.
 
 ## Install
 
@@ -45,7 +46,7 @@ Runtime extras:
 
 | Extra | Packages | Needed for |
 |---|---|---|
-| `[onnx]` | `onnxruntime`, `tokenizers`, `Pillow` | Core inference and text/image preprocessing |
+| `[onnx]` | `onnxruntime>=1.32`, `tokenizers`, `Pillow` | Core inference and text/image preprocessing |
 | `[media]` | `soundfile`, `av` | Decoding audio/video files or bytes |
 | `[server]` | `fastapi`, `uvicorn`, `python-multipart` | REST server |
 | `[tracing]` | `opentelemetry-api` | Optional spans |
