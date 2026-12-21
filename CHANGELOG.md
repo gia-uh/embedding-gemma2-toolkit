@@ -62,7 +62,8 @@
   `py.typed`, pinned extras, `etk` console entry point).
 - Pinned `tokenizers>=0.19,<1` in the `[onnx]` extra after the pre-release
   tokenizers 1.0.0 (API rework) broke the legacy `encode`/`token_to_id` path
-  in clean-install CI.
+  in clean-install CI; added explicit `[tool.ruff.lint]` selection so CI lint
+  is stable across Ruff releases.
 - Trusted Publishing release workflow (`release.yml`: build, TestPyPI, verify,
   PyPI, verify, GitHub Release) and updated CI (Python 3.12/3.13, lint, build
   and clean wheel install).
